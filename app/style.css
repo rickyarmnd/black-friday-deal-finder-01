@@ -1,0 +1,105 @@
+/* FridayLens: a dark header, warm paper list, and deal cards whose verdict
+   is the loudest thing on them. No web font, no image, nothing loaded over
+   the network — the whole look is in this file. */
+
+:root {
+  --ink: #1c1a17;
+  --muted: #6b6259;
+  --paper: #fff8ee;
+  --card: #ffffff;
+  --line: #e8ddd0;
+  --brand: #b3261e;
+  --brand-dark: #7f1a14;
+  --green: #0b5d3b;
+  --gold: #8a5a00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+header {
+  background: #201512;
+  color: #fff;
+  padding: 18px 0 14px;
+}
+header .wrap, main, footer .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+header a { color: #fff; text-decoration: none; }
+.brand { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+.brand span { color: #ffb43a; }
+.tag { margin: 2px 0 0; color: #f3d9c2; font-size: 14px; }
+
+main { padding: 8px 0 40px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 18px 0 8px; letter-spacing: -0.5px; }
+h2 { font-size: 20px; margin: 24px 0 8px; }
+h3 { font-size: 17px; line-height: 1.35; margin: 6px 0 4px; }
+h3 a { color: var(--ink); text-decoration: none; }
+h3 a:hover { text-decoration: underline; }
+.lede { color: var(--muted); max-width: 72ch; margin: 0 0 10px; }
+.stats { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 16px;
+}
+.controls label { display: grid; gap: 3px; font-size: 13px; font-weight: 650; color: var(--muted); }
+.controls label.check { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; }
+.controls input, .controls select {
+  font: inherit; font-size: 15px; color: var(--ink);
+  border: 1px solid #cfc4b6; border-radius: 8px; padding: 7px 9px; background: #fff;
+}
+.controls input[type="search"] { min-width: 220px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 15px 12px; display: flex; flex-direction: column;
+}
+.verdict {
+  display: inline-block; align-self: flex-start; margin: 0;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.4px;
+  padding: 3px 8px; border-radius: 999px;
+}
+.verdict-new-low { background: #ffe08a; color: #5c3d00; }
+.verdict-strong { background: #d7f0e2; color: var(--green); }
+.verdict-good { background: #e2ecff; color: #1d4ed8; }
+.verdict-routine { background: #eee; color: #666; }
+.meta { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
+.price { font-size: 19px; margin: 0 0 2px; }
+.price s { color: var(--muted); font-size: 15px; font-weight: 400; }
+.off { color: var(--brand); }
+.save { color: var(--green); font-weight: 700; margin: 0 0 6px; }
+.evidence { font-size: 14px; color: #3d3833; margin: 0 0 8px; flex: 1; }
+.evidence.big { font-size: 17px; }
+.checked { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+.links { margin: 0; }
+.buy {
+  display: inline-block; background: var(--brand); color: #fff; font-weight: 700;
+  text-decoration: none; border-radius: 8px; padding: 8px 12px;
+}
+.buy:hover { background: var(--brand-dark); }
+.also { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.empty { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+.note { color: var(--muted); font-size: 14px; }
+
+a { color: var(--green); }
+footer { border-top: 1px solid var(--line); padding: 18px 0 30px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  h1 { font-size: 24px; }
+  .grid { grid-template-columns: 1fr; }
+  .controls input[type="search"] { min-width: 0; width: 100%; }
+  .controls label { flex: 1 1 45%; }
+  dl { grid-template-columns: 1fr; gap: 0 0 8px; }
+}
